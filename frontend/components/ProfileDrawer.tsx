@@ -1,0 +1,44 @@
+"use client";
+import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
+import { Profile, ProfileFields, splitList } from "./ProfileFields";
+
+export function ProfileDrawer({ token, onClose, onSaved }: { token: string; onClose: () => void; onSaved: () => void }) {
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    api("/api/auth/profile", token)
+      .then((p) => setProfile({ ...p, allergens: p.allergens.join(", ") }))
+      .catch((e) => setError(e.message));
+  }, [token]);
+
+  async function save() {
+    if (!profile) return;
+    const { name, address, city, diet, allergens, budget } = profile;
+    try {
+      await api("/api/auth/profile", token, {
+        method: "PATCH",
+        body: JSON.stringify({ name, address, city, diet, allergens: splitList(allergens), budget }),
+      });
+      onSaved();
+      onClose();
+    } catch (e) {
+      setError((e as Error).message);
+    }
+  }
+
+  return (
+    <div className="fixed inset-0 z-10 flex justify-end bg-black/30" onClick={onClose}>
+      <div className="h-full w-80 space-y-3 overflow-y-auto bg-white p-4" onClick={(e) => e.stopPropagation()}>
+        <h2 className="font-semibold">Profile</h2>
+        {profile && <ProfileFields value={profile} onChange={setProfile} />}
+        {error && <p className="text-sm text-red-600">{error}</p>}
+        <div className="flex gap-2">
+          <button className="btn" onClick={save} disabled={!profile}>Save</button>
+          <button className="btn-ghost" onClick={onClose}>Close</button>
+        </div>
+      </div>
+    </div>
+  );
+}
