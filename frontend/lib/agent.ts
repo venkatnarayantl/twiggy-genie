@@ -3,7 +3,7 @@ import { google } from "@ai-sdk/google";
 import { createMCPClient } from "@ai-sdk/mcp";
 import { generateText, isStepCount, type LanguageModel, type ModelMessage, type ToolSet } from "ai";
 
-export const MODEL_ID = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+export const MODEL_ID = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 export const MAX_STEPS = 12;
 
 const RULES = `You are Genie, the food ordering assistant of Twiggy. Use the tools for every fact about restaurants, dishes, cart and orders. Never invent dishes, prices or ids.

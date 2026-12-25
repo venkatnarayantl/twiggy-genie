@@ -11,7 +11,7 @@ if (existsSync(envFile)) process.loadEnvFile(envFile);
 const arg = (name: string, fallback = "") =>
   process.argv.find((a) => a.startsWith(`--${name}=`))?.split("=")[1] ?? fallback;
 const BACKEND = process.env.BACKEND_URL || "http://localhost:4000";
-const PRICE_IN = Number(process.env.PRICE_INPUT_PER_M || 0.3); // USD per 1M tokens (2.5 Flash list price)
+const PRICE_IN = Number(process.env.PRICE_INPUT_PER_M || 0.3); // USD per 1M tokens (gemini-3.5-flash-lite list price)
 const PRICE_OUT = Number(process.env.PRICE_OUTPUT_PER_M || 2.5);
 
 interface Intent {

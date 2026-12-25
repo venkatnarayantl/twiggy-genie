@@ -17,7 +17,10 @@ export async function POST(req: Request) {
   let history;
   try {
     const { messages } = (await req.json()) as { messages: UIMessage[] };
-    history = await convertToModelMessages(messages.slice(-40), { ignoreIncompleteToolCalls: true });
+    // Recent turns only (fewer input tokens), starting on a user message.
+    const recent = messages.slice(-16);
+    const first = recent.findIndex((m) => m.role === "user");
+    history = await convertToModelMessages(recent.slice(Math.max(first, 0)), { ignoreIncompleteToolCalls: true });
     agent = await createAgent(BACKEND_URL, token, history);
   } catch (e) {
     console.error(e);
@@ -32,6 +35,7 @@ export async function POST(req: Request) {
     tools: agent.tools,
     messages: history,
     temperature: 0,
+    maxRetries: 3, // backs off on transient 429/5xx
     stopWhen: isStepCount(MAX_STEPS),
     abortSignal: req.signal,
     onFinish: close,

@@ -1,18 +1,22 @@
 # Genie eval results
 
-Model: gemini-2.5-flash · 2026-12-24T07:58:25.740Z
+Model: gemini-3.5-flash-lite · 2026-12-25T07:36:19.820Z
 
 | Metric | Value |
 |---|---|
-| Intents scored | 0 |
-| Errors (not scored) | 1 |
-| Task success rate | 0.0% |
+| Intents scored | 5 |
+| Errors (not scored) | 0 |
+| Task success rate | 80.0% |
 | Constraint violations | 0 |
 | Orders blocked by the confirmation gate | 0 |
-| Average tool calls | 0.00 |
-| Average latency (ms, all turns) | 0 |
-| Estimated LLM cost (USD) | 0.0000 |
+| Average tool calls | 4.60 |
+| Average latency (ms, all turns) | 13084 |
+| Estimated LLM cost (USD) | 0.0853 |
 
 | ID | Intent | Result | Tools | Latency (ms) | Notes |
 |---|---|---|---|---|---|
-| 1 | order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian | ERROR | 0 | 0 | This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and  |
+| 1 | order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian | PASS | 5 | 13281 |  |
+| 2 | get me a light jain lunch | PASS | 6 | 15336 |  |
+| 3 | I want prawn curry | PASS | 2 | 3343 |  |
+| 4 | something nice | FAIL | 3 | 8061 | acted before clarifying |
+| 5 | order 10 paneer biryanis for the office | PASS | 7 | 25400 |  |
