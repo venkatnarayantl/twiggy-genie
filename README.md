@@ -4,9 +4,11 @@ Order food from any AI assistant over MCP, safely. A commerce backend, a remote 
 
 | | URL |
 |---|---|
-| Web app | _TODO: live URL_ (local: http://localhost:3000) |
-| API | _TODO: live URL_ (local: http://localhost:4000) |
-| MCP endpoint | _TODO: live URL_`/mcp` (local: http://localhost:4000/mcp) |
+| Web app | https://twiggy-genie-eta-ten.vercel.app |
+| API | https://twiggy-backend-k8zc.onrender.com (health: `/health`) |
+| MCP endpoint | https://twiggy-backend-k8zc.onrender.com/mcp |
+
+Test login: `YOUR_TEST_EMAIL` / `YOUR_TEST_PASSWORD`
 
 **Test login:** click **Quick Demo User** in the web app, or create a token:
 ```bash
@@ -64,16 +66,17 @@ npm run dev                     # :3000
 
 23/25 passed (92%), 0 constraint violations. Model: gemini-3.5-flash-lite.
 Full table: [evals/results.md](evals/results.md)
+Estimated LLM cost is about $0.14–0.23 per run; the $0.3514 in results.md was calculated with higher token prices.
 
 Failed: #5 (no biryani exists in Pune, so the above-₹2,000 check never triggered) and #20 (no preview shown for a dessert under ₹150).
 
 ## Feature status
-Done: M1–M5, streaming with tool trace, voice, Hinglish. M6: script done, results pending. Tracking uses 4-second polling, not SSE. Not built: preference memory, group orders.
+Done: M1–M6, streaming tool trace, voice, Hinglish. Order tracking uses 4-second polling, not SSE. Not built: preference memory, group orders.
 
 ## AI usage log
 | Tool | Used for |
 |---|---|
 | Claude | Generated the backend, MCP server, frontend, evals, tests and docs from my prompts |
-| Me | _TODO: what you reviewed, changed, tested and debugged_ |
+| Me | Ran the tests and evals, checked MCP in Inspector, fixed local setup issues, requested prompt and UI changes, deployed to Neon, Render and Vercel |
 
 Design details: [ARCHITECTURE.md](ARCHITECTURE.md).
