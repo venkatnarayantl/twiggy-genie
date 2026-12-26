@@ -8,9 +8,8 @@ Order food from any AI assistant over MCP, safely. A commerce backend, a remote 
 | API | https://twiggy-backend-k8zc.onrender.com (health: `/health`) |
 | MCP endpoint | https://twiggy-backend-k8zc.onrender.com/mcp |
 
-Test login: `YOUR_TEST_EMAIL` / `YOUR_TEST_PASSWORD`
 
-**Test login:** click **Quick Demo User** in the web app, or create a token:
+**Test login:** click **Try the Live Demo** in the web app, or create a token:
 ```bash
 curl -X POST http://localhost:4000/api/eval/token -H "content-type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
