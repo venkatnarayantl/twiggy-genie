@@ -62,7 +62,10 @@ npm run dev                     # :3000
 ## Eval results
 `cd frontend && npm run evals -- --limit=25 --delay=4000` writes `evals/results.md`. Method: violations are judged against the dataset, not by the agent; API failures are not scored.
 
-_TODO: paste the summary table from a real run here._
+23/25 passed (92%), 0 constraint violations. Model: gemini-3.5-flash-lite.
+Full table: [evals/results.md](evals/results.md)
+
+Failed: #5 (no biryani exists in Pune, so the above-₹2,000 check never triggered) and #20 (no preview shown for a dessert under ₹150).
 
 ## Feature status
 Done: M1–M5, streaming with tool trace, voice, Hinglish. M6: script done, results pending. Tracking uses 4-second polling, not SSE. Not built: preference memory, group orders.
